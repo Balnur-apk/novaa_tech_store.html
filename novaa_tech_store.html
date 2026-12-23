@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA — магазин техники</title>
+<style>
+:root{--bg:#080b13;--panel:#111a2a;--panel2:#19263a;--line:#293750;--text:#f5f7fb;--muted:#9eacc0;--violet:#8d7cff;--cyan:#50dfce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30265b 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1250px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#090d16ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15}.top{height:76px;display:flex;align-items:center;gap:25px}.logo{font-size:25px;font-weight:950;letter-spacing:2px;color:white;text-decoration:none}.logo span{color:var(--cyan)}nav{display:flex;align-items:center;gap:19px;flex:1}nav button{background:none;border:0;color:#b9c5d8;padding:9px 0;font-weight:650}nav button.active,nav button:hover{color:white;border-bottom:2px solid var(--violet)}.search input{width:190px;border:1px solid var(--line);border-radius:30px;background:#131e30;color:white;padding:10px 14px;outline:none}.cart{border:1px solid var(--line);background:#17243a;color:white;border-radius:30px;padding:10px 14px}.count{background:var(--violet);border-radius:20px;padding:2px 7px;margin-left:4px}
+.page{display:none;min-height:65vh;padding:42px 0 65px}.page.active{display:block}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding:34px 0 48px}.kicker{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:17px 0}.hero h1 span{color:#a99cff}.hero p{color:var(--muted);line-height:1.8;font-size:17px;max-width:560px}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;color:white;background:linear-gradient(110deg,#8d7cff,#5b9cff)}.btn.ghost{background:#1a2639;border:1px solid var(--line)}.heroPhoto{height:360px;border:1px solid #ffffff1b;border-radius:27px;overflow:hidden;background:linear-gradient(135deg,#25214a,#123442);display:grid;place-items:center}.heroPhoto img{width:100%;height:100%;object-fit:cover}.heroPhoto .placeholder{font-size:110px}
+.pageHead{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:23px}.pageHead h1{font-size:36px;letter-spacing:-1px;margin:8px 0}.pageHead p{color:var(--muted);margin:0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile{background:linear-gradient(150deg,#18243a,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:150px;cursor:pointer}.tile:hover{border-color:var(--violet);transform:translateY(-2px)}.tile .emoji{font-size:31px}.tile h3{margin:13px 0 5px}.tile p{color:var(--muted);margin:0;line-height:1.6;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid var(--line);border-radius:30px;background:#111a29;color:#c5cede;padding:9px 14px}.filter.active,.filter:hover{background:var(--violet);border-color:var(--violet);color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#172235,#101723);padding:11px;cursor:pointer;transition:.2s;min-width:0}.product:hover{transform:translateY(-4px);border-color:#8d7cff;box-shadow:0 18px 40px #0005}.photo{height:190px;border-radius:14px;background:linear-gradient(135deg,#202c43,#121b2c);overflow:hidden;display:grid;place-items:center;position:relative}.photo img{display:block;width:100%;height:100%;object-fit:contain;padding:7px;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0)}.photo .placeholder{font-size:65px}.tag{position:absolute;top:9px;left:9px;background:var(--cyan);color:#06211e;font-size:10px;font-weight:900;padding:5px 8px;border-radius:20px}.product h3{font-size:15px;margin:13px 4px 5px}.desc{color:var(--muted);font-size:12px;margin:0 4px;min-height:31px}.pfoot{display:flex;align-items:center;justify-content:space-between;margin:12px 3px 3px;gap:8px}.price{font-weight:900}.choose{background:#293650;border:0;border-radius:10px;color:white;padding:8px 11px}
+.infoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info{background:#111a29;border:1px solid var(--line);border-radius:18px;padding:20px}.info h3{margin:8px 0}.info p{color:var(--muted);line-height:1.7}.info button{background:none;border:0;color:var(--cyan);font-weight:800;padding:0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{width:min(760px,100%);max-height:93vh;overflow:auto;background:#101827;border:1px solid #39465d;border-radius:23px;padding:23px;box-shadow:0 30px 90px #000b}.mhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#263249;color:white;border-radius:10px;padding:9px 12px}.detail{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;margin-top:16px}.detailPhoto{height:300px;background:linear-gradient(135deg,#202e47,#111827);border-radius:17px;display:grid;place-items:center;overflow:hidden}.detailPhoto img{display:block;width:100%;height:100%;object-fit:contain;padding:8px;image-rendering:auto;backface-visibility:hidden;transform:translateZ(0)}.detailPhoto .placeholder{font-size:90px}.upload{display:inline-flex;margin-top:10px;padding:10px 12px;border:1px dashed #8290ad;border-radius:11px;color:#e0e8f5;background:#172338;font-size:13px;font-weight:750;cursor:pointer}.upload input{display:none}.modal h2{font-size:25px;margin:10px 0}.modal p{color:#b6c2d4;line-height:1.65}.optionTitle{font-size:12px;font-weight:850;letter-spacing:1px;margin:17px 0 9px;color:#cbd5e5}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:25px;padding:7px 10px;background:#151f30;color:#dce4f1;font-size:12px}.swatch.selected{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}.dot{width:16px;height:16px;border-radius:50%;border:1px solid #ffffff77;flex:none}.storage{border:1px solid var(--line);background:#151f30;color:white;border-radius:10px;padding:8px 11px;margin:0 5px 5px 0}.storage.selected{border-color:var(--violet);background:#342d65}.priceBig{font-size:25px;font-weight:900;margin:16px 0}.muted{color:var(--muted);font-size:12px}.notice{background:#1a2940;border:1px solid #344b6c;border-radius:12px;padding:12px;color:#c7d7ee;font-size:13px;line-height:1.55;margin:13px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin:8px 0}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#bac5d6}.field input,.field select,.field textarea{width:100%;background:#0b111c;border:1px solid #344159;border-radius:11px;padding:12px;color:white}.field textarea{min-height:80px}.line{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:13px 0}.line small{display:block;color:var(--muted);margin-top:4px}.line button{background:#28344a;border:0;color:white;border-radius:8px;padding:7px}.toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translate(-50%,100px);background:#dcfff7;color:#09251f;border-radius:12px;padding:13px 19px;font-weight:800;transition:.25s}.toast.show{transform:translate(-50%,0)}
+@media(max-width:950px){nav{gap:10px}nav button{font-size:12px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.top{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 0}nav{order:3;flex-basis:100%;overflow-x:auto}.search{margin-left:auto}.hero{grid-template-columns:1fr}.heroPhoto{height:230px}.grid{grid-template-columns:repeat(2,1fr)}.tiles,.infoGrid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.detailPhoto{height:220px}}
+@media(max-width:450px){.wrap{padding:0 13px}.search input{width:120px}.grid{gap:8px}.photo{height:135px}.product{padding:8px}.tiles,.infoGrid{grid-template-columns:1fr 1fr}.pageHead h1{font-size:29px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="#" onclick="showPage('home');return false">NO<span>V</span>A</a>
+<nav>
+<button data-page="home" class="active" onclick="showPage('home')">Главная</button>
+<button data-page="catalog" onclick="showPage('catalog')">Каталог</button>
+<button data-page="phones" onclick="showPage('phones')">Смартфоны</button>
+<button data-page="laptops" onclick="showPage('laptops')">Ноутбуки</button>
+<button data-page="tablets" onclick="showPage('tablets')">Планшеты</button>
+<button data-page="accessories" onclick="showPage('accessories')">Аксессуары</button>
+<button data-page="service" onclick="showPage('service')">Сервис</button>
+<button data-page="about" onclick="showPage('about')">О магазине</button>
+</nav>
+<div class="search"><input id="search" placeholder="Поиск..."></div>
+<button class="cart" onclick="openCart()">Корзина <span class="count" id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="page active" id="page-home">
+<div class="hero"><div><div class="kicker">NOVA · ТЕХНИКА НОВОГО ПОКОЛЕНИЯ</div><h1>Технологии<br><span>для твоего мира.</span></h1><p>Смартфоны, ноутбуки, планшеты и аксессуары. Выбирай устройство, настраивай цвет и память, собирай свой комплект.</p><button class="btn" onclick="showPage('catalog')">Перейти в каталог →</button></div><div class="heroPhoto"><img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1200&q=85" alt="Гаджеты" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="placeholder" style="display:none">📱</span></div></div>
+<div class="pageHead"><div><div class="kicker">БЫСТРЫЙ ДОСТУП</div><h1>Выбери категорию</h1></div></div>
+<div class="tiles">
+<div class="tile" onclick="showPage('phones')"><div class="emoji">📱</div><h3>Смартфоны</h3><p>iPhone 11–18 и другие модели</p></div>
+<div class="tile" onclick="showPage('tablets')"><div class="emoji">▭</div><h3>Планшеты</h3><p>iPad и аксессуары для него</p></div>
+<div class="tile" onclick="showPage('accessories')"><div class="emoji">🎧</div><h3>Аксессуары</h3><p>Чехлы, зарядки, стилусы и другое</p></div>
+</div></section>
+<section class="page" id="page-catalog"><div class="pageHead"><div><div class="kicker">ВСЁ В ОДНОМ МЕСТЕ</div><h1>Каталог техники</h1><p>Выбирай товары и открывай карточки для подробностей.</p></div><span id="catalogCount" class="muted"></span></div><div class="filters" id="catalogFilters"></div><div class="grid" id="catalogGrid"></div></section>
+<section class="page" id="page-phones"><div class="pageHead"><div><div class="kicker">APPLE IPHONE</div><h1>Смартфоны</h1><p>Выбери модель, цвет и объём памяти.</p></div></div><div class="grid" id="phoneGrid"></div></section>
+<section class="page" id="page-laptops"><div class="pageHead"><div><div class="kicker">LAPTOPS</div><h1>Ноутбуки</h1><p>Для учёбы, работы, дизайна и игр.</p></div></div><div class="grid" id="laptopGrid"></div></section>
+<section class="page" id="page-tablets"><div class="pageHead"><div><div class="kicker">ПЛАНШЕТЫ И ПОЛЕЗНЫЕ ДОПОЛНЕНИЯ</div><h1>Планшеты</h1><p>iPad и всё необходимое для учёбы, работы и творчества.</p></div></div><div class="grid" id="tabletGrid"></div></section>
+<section class="page" id="page-accessories"><div class="pageHead"><div><div class="kicker">ДОПОЛНИ СВОЙ КОМПЛЕКТ</div><h1>Аксессуары</h1><p>Зарядные устройства, чехлы, клавиатуры, стилусы и power bank.</p></div></div><div class="grid" id="accessoryGrid"></div></section>
+<section class="page" id="page-service"><div class="pageHead"><div><div class="kicker">ПОДДЕРЖКА NOVA</div><h1>Сервис и помощь</h1><p>Выбери нужный раздел — откроется отдельная форма.</p></div></div><div class="infoGrid">
+<div class="info"><div class="emoji">🚚</div><h3>Доставка</h3><p>Заполни город, адрес, телефон и выбери способ получения.</p><button onclick="openService('delivery')">Оформить доставку →</button></div>
+<div class="info"><div class="emoji">🛡️</div><h3>Гарантия</h3><p>Оставь данные о товаре и опиши проблему для обращения.</p><button onclick="openService('warranty')">Гарантийный центр →</button></div>
+<div class="info"><div class="emoji">💬</div><h3>Помощь эксперта</h3><p>Укажи бюджет и задачу — подберём подходящую категорию.</p><button onclick="openService('expert')">Связаться →</button></div>
+<div class="info"><div class="emoji">↩️</div><h3>Возврат</h3><p>Форма обращения с номером заказа и причиной возврата.</p><button onclick="openService('return')">Оформить обращение →</button></div>
+</div></section>
+<section class="page" id="page-about">
+<div class="pageHead"><div><div class="kicker">NOVA · ТЕХНОЛОГИИ И СТИЛЬ</div><h1>Больше, чем магазин техники</h1><p>Помогаем подобрать устройства и аксессуары для работы, учёбы, творчества и отдыха.</p></div></div>
+<div class="hero" style="padding:8px 0 28px">
+ <div><div class="kicker">НАША ИДЕЯ</div><h1 style="font-size:clamp(32px,4vw,49px);letter-spacing:-2px">Твоя техника.<br><span>Твой ритм.</span></h1><p>В NOVA мы собрали популярную электронику в одном удобном каталоге. Можно сравнить модели, выбрать цвет и память, посмотреть цену и собрать комплект под свои задачи.</p><button class="btn" onclick="showPage('catalog')">Исследовать каталог →</button></div>
+ <div class="heroPhoto"><div style="text-align:center;padding:25px"><div style="font-size:75px">✦</div><h2 style="font-size:29px;margin:10px">NOVA EXPERIENCE</h2><p style="color:#d0d8e8">Удобный выбор начинается здесь</p></div></div>
+</div>
+<div class="kicker">ПОЧЕМУ NOVA</div><h2 style="font-size:30px;margin:9px 0 20px">Покупать должно быть просто</h2>
+<div class="infoGrid">
+ <div class="info"><div class="emoji">🎯</div><h3>Подбор под задачу</h3><p>Смартфон для фото, ноутбук для работы или аксессуары для планшета — выбирай технику под свои цели.</p></div>
+ <div class="info"><div class="emoji">🎨</div><h3>Выбор деталей</h3><p>Для iPhone можно выбрать цвет и объём памяти, а карточки товаров показывают выбранные изображения.</p></div>
+ <div class="info"><div class="emoji">🧩</div><h3>Всё в одном месте</h3><p>Смартфоны, ноутбуки, планшеты, наушники, зарядки, чехлы и полезные дополнения.</p></div>
+ <div class="info"><div class="emoji">💬</div><h3>Помощь с выбором</h3><p>В разделе сервиса можно оставить запрос эксперту и описать, какая техника тебе нужна.</p></div>
+ <div class="info"><div class="emoji">🛍️</div><h3>Удобная корзина</h3><p>Собирай выбранные товары, проверяй варианты и смотри итоговую сумму заказа.</p></div>
+ <div class="info"><div class="emoji">🔄</div><h3>Сервисные обращения</h3><p>Отдельные формы предусмотрены для вопросов по доставке, гарантии и возврату.</p></div>
+</div>
+<div style="margin-top:34px"><div class="kicker">КАК ЭТО РАБОТАЕТ</div><h2 style="font-size:30px;margin:9px 0 18px">Путь к твоему устройству</h2>
+<div class="tiles">
+ <div class="tile"><div class="emoji">01</div><h3>Выбери категорию</h3><p>Открой смартфоны, ноутбуки, планшеты или аксессуары.</p></div>
+ <div class="tile"><div class="emoji">02</div><h3>Настрой товар</h3><p>Выбери доступный цвет, память и подходящий вариант.</p></div>
+ <div class="tile"><div class="emoji">03</div><h3>Добавь в корзину</h3><p>Проверь выбранные товары и общую стоимость.</p></div>
+</div></div>
+<div class="notice" style="margin-top:25px"><b>Важно:</b> NOVA сейчас является демонстрационным сайтом. Цены, контакты и формы показаны для примера; для реальных заказов необходимо подключить оплату, сервер и подтверждённые данные магазина.</div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><a class="logo" href="#" onclick="showPage('home');return false">NO<span>V</span>A</a><p>Техника нового поколения.</p><small>© 2026 NOVA · Демонстрационный проект</small></div><div>+7 (700) 000-00-00<br>hello@nova-shop.kz</div></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<script>
+const phoneColors={
+' iPhone 18 Pro / 18 Pro Max':['🖤|Чёрный (Black)|#202124','🤍|Серебристый (Silver)|#d8dbe0','🩵|Ледяной голубой (Glacier)|#b9dce7','🍷|Бордовый (Burgundy)|#642b42'],
+'iPhone 17 Pro / 17 Pro Max':['🧡|Космический оранжевый (Cosmic Orange)|#d87535','💙|Тёмно-синий (Deep Blue)|#243b68','🤍|Серебристый (Silver)|#d8dbe0'],
+'iPhone Air':['🖤|Космический чёрный (Space Black)|#202124','🤍|Облачный белый (Cloud White)|#e7e9e9','✨|Светлое золото (Light Gold)|#d8c39b','🩵|Небесно-голубой (Sky Blue)|#a9d1e7'],
+'iPhone 17':['🖤|Чёрный (Black)|#202124','🤍|Белый (White)|#e7e9e9','🩵|Голубой (Mist Blue)|#a9d1e7','💚|Шалфейный зелёный (Sage)|#9eae9a','💜|Лавандовый (Lavender)|#b8a9d7'],
+'iPhone 17e':['🖤|Чёрный (Black)|#202124','🤍|Белый (White)|#e7e9e9','🩷|Нежно-розовый (Soft Pink)|#e8bfc9'],
+'iPhone 16 / 16 Plus':['🖤|Чёрный (Black)|#202124','🤍|Белый (White)|#e7e9e9','🩷|Розовый (Pink)|#e8bfc9','🩵|Бирюзовый (Teal)|#6eb9b2','💙|Ультрамарин (Ultramarine)|#4057a1'],
+'iPhone 16 Pro / 16 Pro Max':['🖤|Чёрный титан (Black Titanium)|#33363b','🤍|Белый титан (White Titanium)|#d7d8d9','🩶|Натуральный титан (Natural Titanium)|#aaa69e']
+};
+const phonePriceTiers=[ [999990,1099990,1199990], [899990,999990,1099990], [799990,899990,999990], [699990,799990,899990], [499990,549990,599990], [449990,549990,649990], [729990,829990,929990] ];
+const phones=Object.entries(phoneColors).map(([name,arr],i)=>({id:'ph'+i,name:name.trim(),cat:'Смартфоны',price:phonePriceTiers[i][0],pricesByStorage:{'256 ГБ':phonePriceTiers[i][0],'512 ГБ':phonePriceTiers[i][1],'1 ТБ':phonePriceTiers[i][2]},emoji:'📱',desc:'Выберите цвет и память',colors:arr.map(s=>{let [emoji,label,hex]=s.split('|');return {emoji,label,hex}}),storage:['256 ГБ','512 ГБ','1 ТБ']}));
+const products=[
+...phones,
+{id:'ipadpro',name:'iPad Pro',cat:'Планшеты',price:699990,emoji:'▭',desc:'Планшет для профессиональных задач'},
+{id:'ipadair',name:'iPad Air',cat:'Планшеты',price:399990,emoji:'▭',desc:'Для учёбы, работы и творчества'},
+{id:'ipadbasic',name:'iPad',cat:'Планшеты',price:279990,emoji:'▭',desc:'Универсальный планшет'},
+{id:'pencil',name:'Apple Pencil',cat:'Аксессуары',price:69990,emoji:'✏️',desc:'Стилус для заметок и рисунков'},
+{id:'keyboard',name:'Клавиатура для iPad',cat:'Аксессуары',price:119990,emoji:'⌨️',desc:'Удобный набор текста на планшете'},
+{id:'case',name:'Чехол для iPhone',cat:'Аксессуары',price:12990,emoji:'📱',desc:'Защитный чехол, разные модели'},
+{id:'ipadcase',name:'Чехол для iPad',cat:'Аксессуары',price:24990,emoji:'▭',desc:'Защита планшета и подставка'},
+{id:'adapter',name:'Адаптер питания USB‑C',cat:'Аксессуары',price:14990,emoji:'🔌',desc:'Компактный сетевой адаптер'},
+{id:'cable',name:'Кабель USB‑C',cat:'Аксессуары',price:7990,emoji:'🔌',desc:'Кабель для зарядки и передачи данных'},
+{id:'power',name:'Power Bank 20 000 мА·ч',cat:'Аксессуары',price:29990,emoji:'🔋',desc:'Запас энергии в дороге'},
+{id:'airpods4',name:'AirPods 4',cat:'Аксессуары',price:79990,emoji:'🎧',desc:'Лёгкие беспроводные наушники'},
+{id:'airpods4anc',name:'AirPods 4 с ANC',cat:'Аксессуары',price:99990,emoji:'🎧',desc:'Наушники с активным шумоподавлением'},
+{id:'airpodspro2',name:'AirPods Pro 2',cat:'Аксессуары',price:129990,emoji:'🎧',desc:'Внутриканальные наушники с шумоподавлением'},
+{id:'airpodsmax',name:'AirPods Max',cat:'Аксессуары',price:299990,emoji:'🎧',desc:'Полноразмерные наушники премиум-класса'},
+{id:'macair13',name:'MacBook Air 13″',cat:'Ноутбуки',price:599990,emoji:'💻',desc:'Компактный ноутбук для учёбы и работы'},
+{id:'macair15',name:'MacBook Air 15″',cat:'Ноутбуки',price:749990,emoji:'💻',desc:'Большой экран и лёгкий корпус'},
+{id:'macpro14',name:'MacBook Pro 14″',cat:'Ноутбуки',price:999990,emoji:'💻',desc:'Мощность для профессиональных задач'},
+{id:'macpro16',name:'MacBook Pro 16″',cat:'Ноутбуки',price:1299990,emoji:'💻',desc:'Профессиональная производительность и большой дисплей'},
+{id:'asusrog',name:'ASUS ROG Strix G16',cat:'Ноутбуки',price:1099990,emoji:'🎮',desc:'Игровой ноутбук для современных игр'},
+{id:'lenovolegion',name:'Lenovo Legion 5',cat:'Ноутбуки',price:899990,emoji:'🎮',desc:'Игровой ноутбук с мощной графикой'}
+];
+let cart=[],selected={},photoStore={};
+try{photoStore=JSON.parse(localStorage.getItem('nova_variant_photos')||'{}')}catch(e){photoStore={}}
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₸';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='catalog')renderCatalog()}
+function photoKey(id,color){return id+'::'+(color||'default')}
+function photoURL(p,color){return photoStore[photoKey(p.id,color)]||''}
+function productCard(p){
+ let url='';
+ if(p.colors){
+  const chosenColor=selected[p.id]?.color;
+  url=(chosenColor?photoURL(p,chosenColor):'')||p.colors.map(c=>photoURL(p,c.label)).find(Boolean)||'';
+ }else url=photoURL(p,'default');
+ return `<article class="product" onclick="openProduct('${p.id}')"><div class="photo">${url?`<img src="${url}" alt="${p.name}">`:`<span class="placeholder">${p.emoji||'📦'}</span>`}${p.id==='ph0'?'<span class="tag">NEW</span>':''}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="pfoot"><span class="price">${money(p.price)}</span><button class="choose" onclick="event.stopPropagation();openProduct('${p.id}')">Выбрать</button></div></article>`
+}
+function drawGrid(id,list){document.getElementById(id).innerHTML=list.map(productCard).join('')}
+function renderAll(){drawGrid('phoneGrid',phones);drawGrid('laptopGrid',products.filter(p=>p.cat==='Ноутбуки'));drawGrid('tabletGrid',products.filter(p=>p.cat==='Планшеты'));drawGrid('accessoryGrid',products.filter(p=>p.cat==='Аксессуары'));renderCatalog()}
+function renderCatalog(){let cats=['Все','Смартфоны','Планшеты','Аксессуары','Ноутбуки'];let box=document.getElementById('catalogFilters');if(!box.dataset.ready){box.innerHTML=cats.map((c,i)=>`<button class="filter ${i===0?'active':''}" onclick="catalogCategory('${c}',this)">${c}</button>`).join('');box.dataset.ready='1'}let c=window.catalogCat||'Все',q=(document.getElementById('search').value||'').toLowerCase();let list=products.filter(p=>(c==='Все'||p.cat===c)&&(p.name+' '+p.cat).toLowerCase().includes(q));document.getElementById('catalogCount').textContent=list.length+' товаров';drawGrid('catalogGrid',list)}
+function catalogCategory(c,b){window.catalogCat=c;document.querySelectorAll('#catalogFilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderCatalog()}
+document.getElementById('search').addEventListener('input',()=>{if(document.getElementById('page-catalog').classList.contains('active'))renderCatalog();else{showPage('catalog');renderCatalog()}});
+function openModal(s){document.getElementById('modal').innerHTML=s;document.getElementById('overlay').classList.add('open')}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
+function openProduct(id){let p=products.find(x=>x.id===id);selected[id]={color:p.colors?p.colors[0].label:'',storage:p.storage?p.storage[0]:'',qty:1};renderProductModal(id)}
+function selectedPrice(p,s){return p.pricesByStorage&&s.storage?p.pricesByStorage[s.storage]:p.price}
+function renderProductModal(id){let p=products.find(x=>x.id===id),s=selected[id],key=photoKey(id,s.color||'default'),photo=photoStore[key],currentPrice=selectedPrice(p,s);let colorHTML=p.colors?`<div class="optionTitle">ВЫБЕРИТЕ ЦВЕТ</div><div class="swatches">${p.colors.map(c=>`<button class="swatch ${s.color===c.label?'selected':''}" onclick="selectColor('${id}','${c.label.replace(/'/g,"\\'")}')"><span class="dot" style="background:${c.hex}"></span>${c.emoji} ${c.label}</button>`).join('')}</div>`:'';let storageHTML=p.storage?`<div class="optionTitle">ОБЪЁМ ПАМЯТИ</div>${p.storage.map(v=>`<button class="storage ${s.storage===v?'selected':''}" onclick="selectStorage('${id}','${v}')">${v}</button>`).join('')}`:'';openModal(`<div class="mhead"><span class="kicker">${p.cat} · NOVA</span><button class="close" onclick="closeModal()">✕</button></div><div class="detail"><div><div class="detailPhoto" id="detailPhoto">${photo?`<img src="${photo}" alt="${p.name}">`:`<span class="placeholder">${p.emoji||'📦'}</span>`}</div></div><div><h2>${p.name}</h2><p>${p.desc}. Выберите нужные параметры.</p>${colorHTML}${storageHTML}<div class="priceBig" id="variantPrice">${money(currentPrice)}</div><p class="muted" id="variantText">${s.color||'Стандартный вариант'} ${s.storage?' · '+s.storage:''}</p><button class="btn" onclick="addCart('${id}')">Добавить в корзину</button></div></div>`)}
+function selectColor(id,c){selected[id].color=c;renderProductModal(id)}
+function selectStorage(id,s){selected[id].storage=s;renderProductModal(id)}
+function uploadVariantPhoto(e,id){let file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Выберите изображение');return}let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,1800/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let data=cv.toDataURL('image/jpeg',.94),key=photoKey(id,selected[id].color||'default');photoStore[key]=data;try{localStorage.setItem('nova_variant_photos',JSON.stringify(photoStore))}catch(err){delete photoStore[key];toast('Фото не поместилось в память браузера. Попробуйте уменьшить файл.');return}renderAll();renderProductModal(id);toast('Фото сохранено для выбранного цвета')};im.src=reader.result};reader.readAsDataURL(file)}
+function addCart(id){let p=products.find(x=>x.id===id),s=selected[id]||{},variant=(s.color||'')+' '+(s.storage||''),price=selectedPrice(p,s),key=id+variant,item=cart.find(x=>x.key===key);if(item)item.qty++;else cart.push({key,id,name:p.name,price,variant,qty:1});updateCount();closeModal();toast('Товар добавлен в корзину')}
+function updateCount(){document.getElementById('count').textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function openCart(){let total=cart.reduce((a,x)=>a+x.price*x.qty,0);openModal(`<div class="mhead"><span class="kicker">ВАШ ЗАКАЗ</span><button class="close" onclick="closeModal()">✕</button></div><h2>Корзина</h2>${cart.length?cart.map(x=>`<div class="line"><div><b>${x.name}</b><small>${x.variant} · Количество: ${x.qty}</small></div><div><b>${money(x.price*x.qty)}</b><br><button onclick="removeCart('${x.key}')">Удалить</button></div></div>`).join(''):'<p>Корзина пока пуста.</p>'}<div class="priceBig">Итого: ${money(total)}</div>${cart.length?'<button class="btn" onclick="checkout()">Оформить заказ →</button>':''}`)}
+function removeCart(k){cart=cart.filter(x=>x.key!==k);updateCount();openCart()}
+function checkout(){openModal(`<div class="mhead"><span class="kicker">ДОСТАВКА</span><button class="close" onclick="openCart()">← Назад</button></div><h2>Адрес доставки</h2><form onsubmit="submitForm(event,'Заказ оформлен')"><div class="fields"><div class="field"><label>Имя и фамилия *</label><input required placeholder="Ваше имя"></div><div class="field"><label>Телефон *</label><input required type="tel" placeholder="+7..."></div><div class="field"><label>Город *</label><input required placeholder="Актобе"></div><div class="field"><label>Способ получения</label><select><option>Курьер до двери</option><option>Самовывоз</option></select></div><div class="field full"><label>Улица и дом *</label><input required placeholder="Улица, дом"></div><div class="field"><label>Квартира</label><input placeholder="Квартира"></div><div class="field"><label>Подъезд / этаж</label><input placeholder="Подъезд, этаж"></div></div><div class="notice">Демонстрационная форма: данные не отправляются продавцу до подключения сервера.</div><button class="btn">Подтвердить заказ</button></form>`)}
+function submitForm(e,title){e.preventDefault();if(title==='Заказ оформлен'){cart=[];updateCount()}openModal(`<h2>${title} ✓</h2><p>Форма заполнена. Это демонстрационный сайт, заявка пока не передаётся в магазин.</p><button class="btn" onclick="closeModal()">Готово</button>`)}
+function openService(type){let forms={
+delivery:`<h2>Оформление доставки</h2><form onsubmit="submitForm(event,'Заявка на доставку принята')"><div class="fields"><div class="field"><label>Имя и фамилия *</label><input required></div><div class="field"><label>Телефон *</label><input required type="tel" placeholder="+7..."></div><div class="field"><label>Город *</label><input required placeholder="Актобе"></div><div class="field"><label>Способ доставки</label><select><option>Курьер до двери</option><option>Самовывоз</option></select></div><div class="field full"><label>Улица, дом *</label><input required></div><div class="field"><label>Квартира</label><input></div><div class="field"><label>Подъезд, этаж</label><input></div></div><button class="btn">Отправить заявку</button></form>`,
+warranty:`<h2>Гарантийное обращение</h2><form onsubmit="submitForm(event,'Обращение создано')"><div class="field"><label>Номер заказа</label><input required></div><div class="field"><label>Телефон</label><input required type="tel"></div><div class="field"><label>Модель и описание неисправности</label><textarea required></textarea></div><button class="btn">Отправить</button></form>`,
+expert:`<h2>Помощь эксперта</h2><form onsubmit="submitForm(event,'Запрос отправлен')"><div class="fields"><div class="field"><label>Имя</label><input required></div><div class="field"><label>Телефон или email</label><input required></div><div class="field"><label>Что выбираете?</label><select><option>Смартфон</option><option>Планшет</option><option>Ноутбук</option><option>Аксессуары</option></select></div><div class="field"><label>Бюджет</label><input placeholder="Например, 300 000 ₸"></div><div class="field full"><label>Ваши пожелания</label><textarea></textarea></div></div><button class="btn">Отправить запрос</button></form>`,
+return:`<h2>Заявка на возврат</h2><form onsubmit="submitForm(event,'Заявка на возврат создана')"><div class="field"><label>Номер заказа</label><input required></div><div class="field"><label>Телефон</label><input required type="tel"></div><div class="field"><label>Причина</label><select><option>Не подошёл товар</option><option>Недостаток товара</option><option>Получен другой товар</option><option>Другое</option></select></div><div class="field"><label>Комментарий</label><textarea></textarea></div><button class="btn">Отправить обращение</button></form>`};openModal(`<div class="mhead"><span class="kicker">СЕРВИС NOVA</span><button class="close" onclick="closeModal()">✕</button></div>${forms[type]}`)}
+renderAll();
+</script></body></html>
